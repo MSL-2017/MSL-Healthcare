@@ -12,7 +12,7 @@ const headings = {
 };
 const submitLabels: Record<EnquiryKind, string> = {
   contact: "Send Enquiry",
-  register: "Submit Registration",
+  register: "Submit Request",
   staff: "Submit Request",
   referral: "Submit Referral",
 };

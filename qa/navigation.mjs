@@ -109,7 +109,7 @@ try {
      ? {status:502,json:{error:"Delivery could not be confirmed."}}
      : {status:200,json:{ok:true,receipt:"4db88246-4474-4b2a-a0d6-367e2774d3c0"}});
  });
- for(const [route,kind,label] of [["/register","register","Submit Registration"],["/contact","contact","Send Enquiry"],["/request-staff","staff","Submit Request"],["/recommend-a-friend","referral","Submit Referral"]]){
+ for(const [route,kind,label] of [["/register","register","Submit Request"],["/contact","contact","Send Enquiry"],["/request-staff","staff","Submit Request"],["/recommend-a-friend","referral","Submit Referral"]]){
    await page.goto(base+route);const form=page.locator("form");
    const send=form.getByRole("button",{name:label,exact:true});
    assert.equal(await form.locator('a[href^="mailto:"]').count(),0);
