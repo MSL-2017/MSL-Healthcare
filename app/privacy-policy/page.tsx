@@ -15,7 +15,7 @@ export default function PrivacyPage() {
       </div></section>
       <section className="wrap section duo">
         <div><h2>Your enquiry</h2>
-          <p>The forms help you prepare an email to the recruitment team. Review the details in your email application before sending. You decide when the message leaves your email account.</p>
+          <p>When you submit a website form, MSL Healthcare uses the details you provide to respond to your enquiry. Resend processes your contact details and message on behalf of MSL Healthcare to deliver the enquiry to our recruitment inbox. <a className="under" href="https://resend.com/legal/privacy-policy">Resend privacy policy</a></p>
           <p>For an initial enquiry, include only the details needed for a consultant to respond. Ask the team how to provide any identity, health or compliance documents securely.</p>
         </div>
         <div><h2>Questions about your information</h2>

@@ -93,22 +93,45 @@ try {
  await page.waitForURL("**/request-staff");assert.equal(await page.locator(".smallNav").getAttribute("open"),null);
  await page.goto(base+"/healthcare-jobs");await page.getByLabel("Your nursing specialty").selectOption("A&E");await page.getByRole("button",{name:"Continue to registration"}).click();await page.waitForURL("**/register?**");assert.equal(await page.getByLabel("Specialism").inputValue(),"A&E");
  await page.setViewportSize({width:320,height:520});
- for(const route of ["/register","/contact","/request-staff","/recommend-a-friend"]){
+ let submissions=0;
+ let shouldFail=true;
+ let lastSubmission;
+ await page.route("**/api/enquiries",route=>{
+   submissions++;
+   lastSubmission=route.request().postDataJSON();
+   return route.fulfill(shouldFail
+     ? {status:502,json:{error:"Delivery could not be confirmed."}}
+     : {status:200,json:{ok:true,receipt:"4db88246-4474-4b2a-a0d6-367e2774d3c0"}});
+ });
+ for(const [route,kind] of [["/register","register"],["/contact","contact"],["/request-staff","staff"],["/recommend-a-friend","referral"]]){
    await page.goto(base+route);const form=page.locator("form");
-   const prepare=form.getByRole("button",{name:"Prepare email draft"});
-   await prepare.click();
+   const send=form.getByRole("button",{name:"Send enquiry"});
+   const before=submissions;
+   await send.click();
    assert.ok(await form.locator(":invalid").count()>0);
    await form.getByLabel("Full name").focus();
    assert.ok(await form.evaluate(element => element.getBoundingClientRect().right <= innerWidth));
    await form.getByLabel("Full name").fill("QA Example");await form.getByLabel("Email address").fill("qa@example.com");
    if(route==="/request-staff")await form.getByLabel("Organisation").fill("Example organisation");
-   await form.locator('textarea[name="Message"]').fill("  ");await form.getByRole("checkbox").check();await prepare.click();
+   await form.locator('textarea[name="Message"]').fill("  ");await form.getByRole("checkbox").check();await send.click();
    assert.equal(await form.locator('textarea[name="Message"]').evaluate(field=>field.validationMessage),"Enter a brief message.");
-   await form.locator('textarea[name="Message"]').fill("Local test only");await prepare.click();
-   const draft=form.getByRole("link",{name:"Open email draft"});await draft.waitFor();
-   assert.match(await draft.getAttribute("href"),/^mailto:info@mslhealthcare.co.uk\?/);
-   await form.locator('textarea[name="Message"]').fill("Edited");assert.equal(await draft.count(),0);
+   assert.equal(submissions,before);
+   await form.locator('textarea[name="Message"]').fill("Local test only");
+   shouldFail=true;
+   await send.click();
+   await form.getByRole("alert").getByText("Delivery could not be confirmed.").waitFor();
+   assert.equal(await form.locator('textarea[name="Message"]').inputValue(),"Local test only");
+   shouldFail=false;
+   await send.click();
+   await form.getByRole("heading",{name:"Enquiry submitted"}).waitFor();
+   assert.equal(submissions,before+2);
+   assert.equal(lastSubmission.kind,kind);
+   assert.equal(lastSubmission.fields.Email,"qa@example.com");
+   assert.equal(lastSubmission.fields.consent,"on");
+   assert.ok(await send.isDisabled());
+   assert.equal(await form.locator('textarea[name="Message"]').inputValue(),"");
  }
+ await page.unroute("**/api/enquiries");
  await page.setViewportSize({width:1440,height:900});await page.goto(base);
  await page.locator(".largeNav summary").first().focus();await page.keyboard.press("Enter");await page.locator(".dropdown a").first().waitFor();await page.keyboard.press("Escape");
  await page.evaluate(()=>{window.__reveals=0;const animate=Element.prototype.animate;Element.prototype.animate=function(...args){window.__reveals++;return animate.apply(this,args)}});

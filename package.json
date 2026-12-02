@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test:site": "node qa/navigation.mjs",
-    "test:cookies": "node qa/cookies.mjs"
+    "test:cookies": "node qa/cookies.mjs",
+    "test:enquiries": "node qa/enquiries.mjs"
   },
   "dependencies": {
     "next": "^16.0.0",
