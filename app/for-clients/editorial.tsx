@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { pageMeta } from "../metadata";
 import "./editorial.css";
 
-export function editorialMeta(path: string, title: string, description: string): Metadata {
-  return {
-    title, description, alternates: { canonical: path },
-    openGraph: { title, description, url: path, type: "website" },
-  };
+export function editorialMeta(path: string, title: string, description: string) {
+  return pageMeta(title, description, path);
 }
 
 export function EditorialIntro({ label, title, children }: {

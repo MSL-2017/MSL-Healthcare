@@ -5,4 +5,4 @@ export const groups = [
 ];
 export const legal = [['Privacy policy','/privacy-policy'],['Cookie policy','/cookie-policy'],['Terms of use','/terms-of-use']];
 export const paths = ['/', ...groups.flatMap(group => group.links.map(([,path])=>path)), ...legal.map(([,path])=>path)];
-export const origin = process.env.SITE_URL || 'https://www.mslhealthcare.co.uk';
+export const origin = 'https://www.mslhealthcare.co.uk';

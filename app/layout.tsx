@@ -10,10 +10,13 @@ import "./globals.css";
 import "./design.css";
 import "./v2.css";
 
+const googleVerification = process.env.GOOGLE_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(origin),
-  title: {template:"%s | MSL Healthcare",default:"MSL Healthcare | Medical staffing & nursing jobs"},
-  description:"Specialist nursing recruitment for NHS and private providers across the UK."
+  title: "MSL Healthcare",
+  description: "Specialist nursing recruitment for NHS and private providers across the UK.",
+  verification: googleVerification ? { google: googleVerification } : undefined,
 };
 export default function RootLayout({children}:{children:React.ReactNode}){
   return <html lang="en-GB"><body><CookieConsent><Header/><main id="main" tabIndex={-1}>{children}</main><Partners/><RecCredential/><Footer/><Motion/></CookieConsent></body></html>

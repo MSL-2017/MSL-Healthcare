@@ -1,6 +1,6 @@
 # MSL Healthcare website
 
-The MSL Healthcare recruitment website is built with Next.js App Router, React, TypeScript and Tailwind CSS. The production site runs on [Vercel](https://mslhealthcare.vercel.app/).
+The MSL Healthcare recruitment website is built with Next.js App Router, React, TypeScript and Tailwind CSS. The client deployment runs on [Vercel](https://mslhealthcare2017.vercel.app/).
 
 ## Install and run
 
@@ -11,7 +11,13 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The optional `SITE_URL` setting controls the canonical origin and sitemap links. It defaults to `https://www.mslhealthcare.co.uk`.
+Open [http://localhost:3000](http://localhost:3000).
+
+## Search indexing
+
+The canonical origin is `https://www.mslhealthcare.co.uk`. The app serves `/sitemap.xml` and `/robots.txt`. Vercel hostnames send `X-Robots-Tag: noindex, follow` while still allowing crawlers to fetch public pages and read the directive.
+
+After the canonical domain is serving this app, add the `https://www.mslhealthcare.co.uk/` URL-prefix property in Google Search Console. Copy the `content` value from its HTML tag into the production `GOOGLE_SITE_VERIFICATION` environment variable, redeploy, and confirm the tag on the public homepage. Verify the property, then submit `https://www.mslhealthcare.co.uk/sitemap.xml` in Search Console.
 
 ## Enquiry delivery
 
@@ -33,6 +39,7 @@ The browser suites use Playwright Core and a local Chrome installation. Set `CHR
 ```powershell
 $env:PREVIEW_URL = 'http://localhost:3000'
 npm run test:site
+npm run test:seo
 npm run test:cookies
 npm run test:enquiries
 node qa/homepage.mjs

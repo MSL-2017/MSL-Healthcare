@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint .",
     "test:site": "node qa/navigation.mjs",
+    "test:seo": "node qa/seo.mjs",
     "test:cookies": "node qa/cookies.mjs",
     "test:enquiries": "node qa/enquiries.mjs"
   },

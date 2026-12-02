@@ -1,10 +1,35 @@
 import Link from "next/link";
 import Image from "next/image";
 import {pageMeta} from "./metadata";
+import { officeAddress } from "./office-address";
+import { origin } from "./site";
 import HeroCarousel from "./hero-carousel";
 import StaffingMarquee from "./staffing-marquee";
 import "./homepage.css";
-export const metadata=pageMeta("Medical staffing & nursing jobs","Connecting healthcare professionals with NHS and private healthcare providers across the UK, 24 hours a day.","/");
+export const metadata=pageMeta("UK healthcare staffing & nursing jobs","Connecting healthcare professionals with NHS and private healthcare providers across the UK, 24 hours a day.","/");
+
+const organisation = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": `${origin}/#organization`,
+  name: "MSL Healthcare",
+  legalName: "MSL Healthcare Limited",
+  url: `${origin}/`,
+  logo: `${origin}/msl-healthcare.webp`,
+  email: "info@mslhealthcare.co.uk",
+  telephone: "+44 333 733 2020",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: `${officeAddress.building}, ${officeAddress.street}`,
+    addressLocality: officeAddress.city,
+    postalCode: officeAddress.postcode,
+    addressCountry: officeAddress.country,
+  },
+  sameAs: [
+    "https://www.linkedin.com/company/msl-healthcare-ltd",
+    "https://www.facebook.com/mslhealthcareuk",
+  ],
+};
 const sectors=[
   ["Critical care","ITU nursing for patients who need intensive monitoring and specialist care.","staffing-critical-care.webp","Ventilator monitoring a patient in an intensive care bed"],
   ["Emergency nursing","A&E nurses and practitioners supporting urgent care teams.","staffing-emergency-nursing.webp","Nurses and doctors outside an emergency treatment area"],
@@ -14,6 +39,7 @@ const sectors=[
 ] as const;
 export default function Home(){
  return <>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify(organisation).replace(/</g, "\\u003c")}} />
  <section className="hero homeHero"><div className="wrap heroGrid"><div className="intro"><p className="overline">UK healthcare recruitment</p>
  <h1>Healthcare staffing, <em>built around people.</em></h1>
  <p className="lead">Connecting healthcare professionals with NHS and private care providers, from individual shifts to longer placements.</p>

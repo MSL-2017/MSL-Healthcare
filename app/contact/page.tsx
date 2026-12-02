@@ -1,4 +1,4 @@
 import EnquiryPage from "../enquiry-page";
 import {pageMeta} from "../metadata";
-export const metadata=pageMeta("Contact MSL Healthcare","Contact the London recruitment desk for candidate and staffing enquiries.","/contact");
+export const metadata=pageMeta("Contact our recruitment team","Contact the MSL Healthcare recruitment desk in Whitechapel, London, for help with nursing opportunities, candidate registration or staffing enquiries.","/contact");
 export default function Page(){return <EnquiryPage kind="contact"/>}
