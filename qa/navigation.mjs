@@ -18,7 +18,11 @@ try {
  await context.addInitScript(()=>{window.__layoutShift=0;new PerformanceObserver(list=>{for(const entry of list.getEntries())if(!entry.hadRecentInput)window.__layoutShift+=entry.value}).observe({type:"layout-shift",buffered:true})});
  const page=await context.newPage();
  page.on("pageerror",e=>errors.add(String(e)));
- page.on("console",m=>{if(m.type()==="error")errors.add(m.text())});
+ page.on("console",m=>{
+   const simulatedDeliveryError=m.location().url===new URL("/api/enquiries",base).href &&
+     m.text()==="Failed to load resource: the server responded with a status of 502 (Bad Gateway)";
+   if(m.type()==="error" && !simulatedDeliveryError)errors.add(m.text());
+ });
  for(const width of [1440,1024,768,430,390,375,320]){
    await page.setViewportSize({width,height:900});
    for(const route of routes){
