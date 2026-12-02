@@ -11,7 +11,13 @@ npm ci
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). No credentials or environment variables are needed for local development. The optional `SITE_URL` setting controls the canonical origin and sitemap links. It defaults to `https://www.mslhealthcare.co.uk`.
+Open [http://localhost:3000](http://localhost:3000). The optional `SITE_URL` setting controls the canonical origin and sitemap links. It defaults to `https://www.mslhealthcare.co.uk`.
+
+## Enquiry delivery
+
+Set `RESEND_API_KEY`, `RESEND_FROM_EMAIL` and `RESEND_TO_EMAIL` as server-side environment variables in Vercel Production. Use a send-enabled API key for the verified sending domain, a sender on that domain, and `info@mslhealthcare.co.uk` as the recipient. For local delivery use a gitignored `.env.local`, following `.env.example`. Pages and mocked tests work without live credentials.
+
+The four forms share `POST /api/enquiries`. It validates form-specific fields, screens a honeypot, applies per-instance request limits and sends text-only submissions through Resend with an idempotency key. A successful API response confirms Resend accepted the request. Verify mailbox delivery with the email's Delivered event in Resend. Use synthetic details when testing.
 
 ## Build and test
 
@@ -28,6 +34,7 @@ The browser suites use Playwright Core and a local Chrome installation. Set `CHR
 $env:PREVIEW_URL = 'http://localhost:3000'
 npm run test:site
 npm run test:cookies
+npm run test:enquiries
 node qa/homepage.mjs
 node qa/partners.mjs
 ```
