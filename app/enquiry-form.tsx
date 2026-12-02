@@ -10,6 +10,12 @@ const headings = {
   register: "Your registration", staff: "Your staffing enquiry",
   referral: "Your referral enquiry", contact: "Your message",
 };
+const submitLabels: Record<EnquiryKind, string> = {
+  contact: "Send Enquiry",
+  register: "Submit Registration",
+  staff: "Submit Request",
+  referral: "Submit Referral",
+};
 const retry = "We could not confirm that your enquiry was sent. Please try again.";
 type Feedback = { kind: "success" } | { kind: "error"; message: string };
 
@@ -42,7 +48,7 @@ export default function EnquiryForm({ kind, initialSpecialty = "" }: { kind: Enq
         body: JSON.stringify({ kind, fields: Object.fromEntries(fields) }),
       });
       const data = await response.json();
-      if (!response.ok || data.ok !== true) {
+      if (!response.ok || data.ok !== true || typeof data.receipt !== "string" || !data.receipt) {
         setFeedback({ kind: "error", message: typeof data.error === "string" ? data.error : retry });
         return;
       }
@@ -80,12 +86,12 @@ export default function EnquiryForm({ kind, initialSpecialty = "" }: { kind: Enq
         {kind === "referral" && <p className="note">Use your own contact details. Ask the team how to make an introduction before sharing details about someone else.</p>}
         <p className="note" id="enquiry-document-note">Do not include medical, identity or compliance records, document links or sensitive identifiers.</p>
         <div hidden><label>Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-        <label className="check"><input type="checkbox" required name="consent"/> <span>I agree to send these details to MSL Healthcare. <Link href="/privacy-policy" className="under">Privacy information</Link></span></label>
-        <noscript><p>Please email info@mslhealthcare.co.uk or call 0333 733 2020 to make this enquiry.</p></noscript>
-        <button type="submit" className="btn" disabled={pending || feedback?.kind === "success"}>{pending ? "Sending…" : "Send enquiry"}</button>
+        <label className="check"><input type="checkbox" required name="consent"/> <span>I agree to submit these details to MSL Healthcare so the recruitment team can respond. <Link href="/privacy-policy" className="under">Privacy information</Link></span></label>
+        <noscript><p>Enable JavaScript to submit this form, or call 0333 733 2020 to speak with the recruitment team.</p></noscript>
+        <button type="submit" className="btn" disabled={pending || feedback?.kind === "success"}>{pending ? "Sending…" : submitLabels[kind]}</button>
       </fieldset>
-      {feedback?.kind === "success" && <div className="draft" role="status"><h3>Enquiry submitted</h3><p>Thank you. The recruitment team can respond using the details you provided.</p></div>}
-      {feedback?.kind === "error" && <div className="draft" role="alert"><p>{feedback.message}</p><p>You can also call <a className="under" href="tel:03337332020">0333 733 2020</a> or email <a className="under" href="mailto:info@mslhealthcare.co.uk">info@mslhealthcare.co.uk</a>.</p></div>}
+      {feedback?.kind === "success" && <div className="enquiryFeedback" role="status"><h3>Enquiry submitted</h3><p>Thank you. The recruitment team can respond using the details you provided.</p></div>}
+      {feedback?.kind === "error" && <div className="enquiryFeedback" role="alert"><p>{feedback.message}</p><p>You can also call the recruitment team on <a className="under" href="tel:03337332020">0333 733 2020</a>.</p></div>}
     </form>
   );
 }
